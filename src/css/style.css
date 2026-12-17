@@ -57,7 +57,8 @@ a { color: inherit; }
 .prose a:hover { opacity: 0.6; }
 
 .prose p { margin: 0 0 1em; }
-.prose ul { margin: 0 0 1em; padding-left: 2.5em; }
+.prose ul, .prose ol { margin: 0 0 1em; padding-left: 2.5em; }
+.prose .principles li, .prose .steps li { margin: 0.7em 0; }
 .prose li { margin: 0.5em 0; }
 .prose li::marker { font-size: 0.9em; }
 .prose h1 {
