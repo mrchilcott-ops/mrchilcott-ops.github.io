@@ -28,8 +28,23 @@ def read(path):
         if ":" in line:
             key, value = line.split(":", 1)
             meta[key.strip()] = value.strip()
-    meta["body"] = body.strip()
+    meta["body"] = fill(body.strip())
     return meta
+
+
+# Your CV: put a PDF at src/files/cv.pdf and the site hosts it; until then, links go to Google Drive.
+CV_FALLBACK = "https://drive.google.com/file/d/1TVYgNgF5wgTOGmmLrJjGeUbqLm2Uz2YG/view?usp=share_link"
+CV_URL = "/files/cv.pdf" if (SRC / "files" / "cv.pdf").exists() else CV_FALLBACK
+SNIPPETS = {
+    "{{availability}}": (SRC / "partials" / "availability.html").read_text(encoding="utf-8").strip(),
+    "{{cv}}": CV_URL,
+}
+
+
+def fill(text):
+    for key, value in SNIPPETS.items():
+        text = text.replace(key, value)
+    return text
 
 
 pages = [read(p) for p in sorted((SRC / "pages").glob("*.html"))]
@@ -114,11 +129,22 @@ def img(name, alt, cls="", eager=False):
     return f'<img{cls} src="/images/{name}" alt="{esc(alt)}"{loading} decoding="async">'
 
 
+def summary(p):
+    """The quick facts above each project: role, client, dates and format."""
+    rows = [(label, p[key]) for key, label in
+            (("role", "Role"), ("client", "Client"), ("when", "When"), ("format", "Format")) if p.get(key)]
+    if not rows:
+        return ""
+    items = "".join(f"<div><dt>{label}</dt><dd>{esc(value)}</dd></div>" for label, value in rows)
+    return f'<dl class="project-facts">{items}</dl>\n'
+
+
 def build():
     if OUT.exists():
         shutil.rmtree(OUT)
-    for folder in ("css", "js", "fonts", "images"):
-        shutil.copytree(SRC / folder, OUT / folder)
+    for folder in ("css", "js", "fonts", "images", "files"):
+        if (SRC / folder).exists():
+            shutil.copytree(SRC / folder, OUT / folder)
 
     for page in pages:
         kind = page.get("layout", "text")
@@ -167,7 +193,7 @@ def build():
       <h1 class="visually-hidden">{esc(p['title'])}</h1>
       <div class="project-img">{img(p['image'], p.get('image_alt', ''), eager=True)}</div>
       <div class="prose">
-{p['body']}
+{summary(p)}{p['body']}
       </div>
     </article>
     <nav class="pagination" aria-label="Projects">

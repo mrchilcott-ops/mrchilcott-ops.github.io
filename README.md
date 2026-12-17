@@ -32,3 +32,9 @@ image_alt: A short description of the image
 ```
 
 3. Run `python3 build.py`. The grid, project page and Previous/Next links update automatically.
+
+## Availability, CV and project facts
+
+- **Availability:** the "Working with me" box on the home and contact pages lives in `src/partials/availability.html`. Change the status line ("Taking on new projects") whenever it changes.
+- **CV:** put a PDF at `src/files/cv.pdf` and every CV link on the site points to it. Until then they go to the Google Drive copy (set in `build.py` as `CV_FALLBACK`).
+- **Project facts:** each project can have `role`, `client`, `when` and `format` lines at the top; they show as a short summary above the description.

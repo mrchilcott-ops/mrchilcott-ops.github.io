@@ -68,6 +68,50 @@ a { color: inherit; }
 }
 .prose .spaced { margin-top: 3em; }
 
+.prose h2 { font-size: 1.15em; font-weight: 500; line-height: 1.4; margin: 2.2em 0 0.8em; }
+
+/* CV page: career at a glance */
+.timeline { margin: 0; display: grid; grid-template-columns: 8.5em 1fr; gap: 1.1em 1.5em; }
+.timeline dt { font-weight: 500; opacity: 0.6; white-space: nowrap; }
+.timeline dd { margin: 0; line-height: 1.6; }
+.prose .cv-download { font-weight: 500; }
+
+/* Quick facts at the top of each project */
+.project-facts {
+  margin: 0 0 1.8em; padding: 0 0 1.4em;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+  display: grid; grid-template-columns: auto 1fr; gap: 0.25em 1.4em;
+  font-size: 0.9em; line-height: 1.6;
+}
+.project-facts div { display: contents; }
+.project-facts dt { font-weight: 500; }
+.project-facts dd { margin: 0; }
+
+/* "Working with me" box on the home and contact pages */
+.availability {
+  margin: 2.6em 0 1em;
+  padding: 1.6em 1.8em 1.4em;
+  background: #fff;
+  border-radius: 6px;
+}
+.availability h2 { font-size: 1.15em; font-weight: 500; line-height: 1.4; margin: 0.3em 0 0.6em; }
+.availability-status {
+  display: inline-flex; align-items: center; gap: 0.55em;
+  font-size: 0.85em; font-weight: 500; margin: 0 !important;
+}
+.availability-status .dot {
+  width: 9px; height: 9px; border-radius: 50%; background: #2e9d5b;
+  box-shadow: 0 0 0 4px rgba(46, 157, 91, 0.15);
+}
+.prose .availability ul.ways { padding-left: 1.2em; }
+.availability .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6em 1.2em; margin: 1.3em 0 0.2em; }
+.prose .availability a.button {
+  display: inline-block; padding: 0.55em 1.2em;
+  background: var(--text); color: var(--bg);
+  text-decoration: none; font-weight: 500; border-radius: 4px;
+}
+.prose .availability a.button:hover { opacity: 0.8; }
+
 .skip-link {
   position: absolute; left: -9999px; top: 0;
   background: #000; color: #fff; padding: 0.5em 1em; z-index: 100;
@@ -328,6 +372,9 @@ main { animation: page-in 0.3s ease-out; }
 
   .portfolio-grid { grid-template-columns: 1fr; gap: 30px; }
   .pagination { font-size: 1em; }
+  .timeline { grid-template-columns: 1fr; gap: 0.1em; }
+  .timeline dd { margin-bottom: 1em; }
+  .availability { padding: 1.3em 1.2em 1.1em; }
 }
 
 @media (prefers-reduced-motion: reduce) {
