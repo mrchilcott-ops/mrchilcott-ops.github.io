@@ -162,7 +162,6 @@ def build():
         if i < len(projects) - 1:
             nxt = projects[i + 1]
             links.append(f'<a class="next" href="{nxt["url"]}" aria-label="Next project: {esc(nxt["title"])}">{esc(nxt["title"])}{right}</a>')
-        links.insert(1 if i > 0 else 0, '<a class="all" href="/work/">All work</a>')
         content = f"""    <div class="project-bar"><a class="close-project" href="/work/" aria-label="Close project and go back to my work"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3L3 17"/></svg></a></div>
     <article class="project">
       <h1 class="visually-hidden">{esc(p['title'])}</h1>
