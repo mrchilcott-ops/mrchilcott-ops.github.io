@@ -6,6 +6,7 @@
 
 Nothing to install: it only uses what comes with Python.
 """
+import hashlib
 import html
 import re
 import shutil
@@ -40,6 +41,15 @@ for p in sorted((SRC / "projects").glob("*.html")):
     projects.append(project)
 
 
+def version(path):
+    """A short fingerprint of a file, so browsers fetch it again whenever it changes."""
+    return hashlib.md5((SRC / path).read_bytes()).hexdigest()[:8]
+
+
+CSS_V = version("css/style.css")
+JS_V = version("js/site.js")
+
+
 def esc(text):
     return html.escape(text, quote=True)
 
@@ -68,8 +78,8 @@ def layout(page, content, current):
   <meta property="og:type" content="website">
   <link rel="preload" href="/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.classList.add('js')</script>
-  <link rel="stylesheet" href="/css/style.css">
-  <script src="/js/site.js" defer></script>
+  <link rel="stylesheet" href="/css/style.css?v={CSS_V}">
+  <script src="/js/site.js?v={JS_V}" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
