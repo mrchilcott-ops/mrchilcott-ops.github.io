@@ -135,7 +135,7 @@ def build():
         elif kind == "portfolio":
             tiles = "\n".join(
                 f'      <li style="--i:{n}"><a href="{p["url"]}">'
-                f'<span class="tile-img" style="view-transition-name:p-{p["slug"]}">{img(p["thumb"], "")}</span>'
+                f'<span class="tile-img">{img(p["thumb"], "")}</span>'
                 f'<span class="tile-title">{esc(p["title"])}</span></a></li>'
                 for n, p in enumerate(projects)
             )
@@ -165,7 +165,7 @@ def build():
         content = f"""    <div class="project-bar"><a class="close-project" href="/work/" aria-label="Close project and go back to my work"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3L3 17"/></svg></a></div>
     <article class="project">
       <h1 class="visually-hidden">{esc(p['title'])}</h1>
-      <div class="project-img" style="view-transition-name:p-{p['slug']}">{img(p['image'], p.get('image_alt', ''), eager=True)}</div>
+      <div class="project-img">{img(p['image'], p.get('image_alt', ''), eager=True)}</div>
       <div class="prose">
 {p['body']}
       </div>
