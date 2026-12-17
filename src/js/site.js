@@ -43,3 +43,11 @@ if (grid) {
     items.forEach((li) => observer.observe(li));
   }
 }
+
+// Project pages: Escape closes the project and goes back to the portfolio
+const closeProject = document.querySelector('.close-project');
+if (closeProject) {
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !document.body.classList.contains('menu-open')) closeProject.click();
+  });
+}
